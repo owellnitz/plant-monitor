@@ -1,6 +1,6 @@
 # backend
 
-.NET 10 service. Subscribes to `sensors/+/moisture` on the Mosquitto
+.NET 11 service. Subscribes to `sensors/+/moisture` on the Mosquitto
 broker and inserts each reading into the Postgres table `readings`
 (`device_id`, `raw`, `percent`, `received_at`, `fw`). `fw` is the firmware
 build id the device reports in its payload (null for older firmware). The
