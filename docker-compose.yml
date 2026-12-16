@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
 
   db:
-    image: postgres:18
+    image: postgres:19
     ports:
       # Localhost only: published for local psql/dotnet-run convenience,
       # the backend container reaches it via the compose network.
