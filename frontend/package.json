@@ -21,7 +21,7 @@
     "@fontsource-variable/fraunces": "5.3.2",
     "@fontsource-variable/outfit": "5.3.1",
     "@tailwindcss/postcss": "4.3.5",
-    "chart.js": "4.6.2",
+    "chart.js": "4.6.3",
     "chartjs-plugin-annotation": "3.1.0",
     "postcss": "8.5.35",
     "rxjs": "7.8.2",
