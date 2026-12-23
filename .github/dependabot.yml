@@ -48,6 +48,13 @@ updates:
         patterns:
           - "tailwindcss"
           - "@tailwindcss/*"
+    # Angular supports only a narrow TypeScript range, and a newer version
+    # fails npm ci. typescript-watch.yml opens an issue once a bump is possible.
+    ignore:
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
 
   - package-ecosystem: github-actions
     directory: "/"

@@ -1,0 +1,39 @@
+name: TypeScript watch
+
+# Dependabot ignores TypeScript minor/major bumps because it can't tell
+# which versions Angular supports. This opens an issue as soon as the
+# Angular version on main accepts a newer TypeScript minor.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # Enables pipefail, so a failed npm lookup fails the job.
+        shell: bash
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Open an issue if Angular allows a newer TypeScript
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          range=$(jq -er '.packages["node_modules/@angular/build"].peerDependencies.typescript' package-lock.json)
+          current=$(jq -er '.devDependencies.typescript' package.json)
+          newest=$(npm view "typescript@$range" version --json | jq -er '[.] | flatten | .[]' | sort -V | tail -1)
+          echo "Angular allows $range, installed $current, newest allowed $newest"
+
+          # Patch bumps still come from Dependabot.
+          if [ "${newest%.*}" = "${current%.*}" ]; then exit 0; fi
+
+          title="Bump TypeScript to ${newest%.*}"
+          if gh issue list --state open --limit 1000 --json title --jq '.[].title' | grep -Fxq "$title"; then exit 0; fi
+          gh issue create --title "$title" --body "Angular now accepts \`typescript $range\`. In \`frontend/\`, run \`npm install --save-dev --save-exact typescript@$newest\`."
